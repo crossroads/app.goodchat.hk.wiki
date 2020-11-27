@@ -1,4 +1,3 @@
-# Testing React Router
 Oftentimes you may wish to test that your application is routing appropriately. This section lays out the different scenarios related to testing routing.
 
 ## Important Note
