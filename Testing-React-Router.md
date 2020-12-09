@@ -44,7 +44,7 @@ return render(
 expect(window.location.pathname).toBe('/login')
 ```
 This works, however, you need to find a way to ensure test isolation because the same window object is used in subsequent tests. This means when you print out `window.history.length` you would see an increasing value for every test in which window.history.pushState was called.
-Mocking it out the window object might be a viable strategy.
+Mocking out the window object might be a viable strategy.
 
 ## Useful Links
 https://testing-library.com/docs/example-react-router/
