@@ -1,10 +1,5 @@
 Oftentimes you may wish to test that your application is routing appropriately. This section lays out the different scenarios related to testing routing.
 
-## Important Note
-Do not use Router components provided by Ionic such as `IonReactRouter` even though it is used in your application code. 
-For some reason your components do not show up on JSDOM when you use `IonReactRouter`.
-Use the Router components provided by `react-router` instead, e.g. `Router`, `MemoryRouter`, `BrowserRouter`.
-
 ## Testing URL navigation
 You need access to the `history` object so `Router` would be the best choice as it takes it as a props. To create the history object you can use `createMemoryHistory` provided by the `history` package.
 ```javascript
@@ -33,6 +28,24 @@ it("should show user the contents of Home", () => {
   expect(screen.getByTestId(/home/i));
 });
 ```
+
+## What about window.history?
+Why not just test our components as follows:
+```jsx
+window.history.pushState({}, "", '/');
+return render(
+  <AuthProvider initialAuthState={false}>
+    <IonReactRouter>
+      <MainRouter />
+    </IonReactRouter>
+  </AuthProvider>
+);
+...
+expect(window.location.pathname).toBe('/login')
+```
+This works, however, you need to find a way to ensure test isolation because the same window object is used in subsequent tests. This means when you print out `window.history.length` you would see an increasing value for every test in which window.history.pushState was called.
+Mocking it out the window object might be a viable strategy.
+
 ## Useful Links
 https://testing-library.com/docs/example-react-router/
 https://github.com/ReactTraining/history/blob/v4/docs/GettingStarted.md
