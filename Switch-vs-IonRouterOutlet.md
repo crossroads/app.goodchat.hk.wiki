@@ -1,0 +1,1 @@
+The differences in their behaviour can be viewed here https://codesandbox.io/s/switch-vs-ionrouteroutlet-forked-osdy7
