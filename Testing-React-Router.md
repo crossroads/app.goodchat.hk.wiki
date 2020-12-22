@@ -12,7 +12,7 @@ It is important to note that in the test environment, `IonReactRouter` when pair
 This results in all test cases failing. Therefore for the test, environment, instead of using `IonReactRouter`, you can use the Routers provided by react router e.g. `Router`, `BrowserRouter` or `MemoryRouter`. The next section discusses the differences between these three routers.
 
 ## `Router` vs `MemoryRouter` vs `BrowserRouter` 
-**TLDR;** use `Router` when you need access to the `history` object (usually for asserting on `history.location.pathname`). Otherwise you can use `MemoryRouter`.
+**TLDR;** use `Router` when you need access to the `history` object (usually for asserting on `history.location.pathname`), else use `MemoryRouter`.
 
 ### Router
 **Testing URL navigation**
@@ -62,8 +62,6 @@ return render(
 expect(window.location.pathname).toBe('/login')
 ```
 This works, however, you need to find a way to ensure test isolation because the same window object is used in subsequent tests. This means when you print out `window.history.length` you would see an increasing value for every test in which window.history.pushState was called. The object cannot be cleared or reset apparently due to security reasons. You could mock out the window object if you really wanted though but using `Router` while passing in our own `history` seems to be the simpler solution.
-
-**All in all, using `Router` is the best option.**
 
 ## Useful Links
 https://testing-library.com/docs/example-react-router/
