@@ -59,7 +59,7 @@ expect(window.location.pathname).toBe('/login')
 ```
 This works, however, you need to find a way to ensure test isolation because the same window object is used in subsequent tests. This means when you print out `window.history.length` you would see an increasing value for every test in which window.history.pushState was called. The object cannot be cleared or reset apparently due to security reasons. You could mock out the window object if you really wanted though but using `Router` while passing in our own `history` seems to be the simpler solution.
 
-All in all, using `Router` is the best option.
+**All in all, using `Router` is the best option.**
 
 ## Useful Links
 https://testing-library.com/docs/example-react-router/
