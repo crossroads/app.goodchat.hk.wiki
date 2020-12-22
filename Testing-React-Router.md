@@ -12,7 +12,7 @@ It is important to note that in the test environment, `IonReactRouter` when pair
 This results in all test cases failing. Therefore for the test, environment, instead of using `IonReactRouter`, you can use the Routers provided by react router e.g. `Router`, `BrowserRouter` or `MemoryRouter`. The next section discusses the differences between these three routers.
 
 ## `Router` vs `MemoryRouter` vs `BrowserRouter` 
-**TLDR;** just use `Router` for everything test-related.
+**TLDR;** use `Router` when you need access to the `history` object (usually for asserting on `history.location.pathname`). Otherwise you can use `MemoryRouter`.
 
 ### Router
 **Testing URL navigation**
