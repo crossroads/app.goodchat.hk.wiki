@@ -14,7 +14,9 @@ This results in all test cases failing. Therefore for the test, environment, ins
 ## `Router` vs `MemoryRouter` vs `BrowserRouter` 
 **TLDR;** just use `Router` for everything test-related.
 
-### Testing URL navigation
+### Router
+**Testing URL navigation**
+
 You need access to the `history` object so `Router` would be the best choice as it takes it as a props. To create the history object you can use `createMemoryHistory` provided by the `history` package.
 ```javascript
 it("should take user to the appropriate URL", () => {
@@ -28,7 +30,9 @@ it("should take user to the appropriate URL", () => {
   expect(history.location.pathname).toEqual("/home");
 });
 ```
-### Testing that the correct UI is loaded
+### MemoryRouter
+**Testing that the correct UI is loaded**
+
 In this case you may not need access to the history object so `MemoryRouter` would be adequate.
 ```javascript
 it("should show user the contents of Home", () => {
