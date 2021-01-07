@@ -45,7 +45,7 @@ it("should show user the contents of Home", () => {
   expect(screen.getByTestId(/home/i));
 });
 ```
-However, do not that when using `MemoryRouter` you cannot test for URL change. Therefore in most scenarios when we want to assert that both the URL as well as the content has changed we just use `Router`
+However, do note that when using `MemoryRouter` you cannot test for URL change. Therefore in most scenarios when we want to assert that both the URL as well as the content has changed we just use `Router`
 
 ### What about `BrowserRouter` and using `window.history`?
 Why not just test our components as follows:
